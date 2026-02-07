@@ -21,7 +21,9 @@ public class Employee {
         this.department = department;
         this.salary = salary;
     }
-
+    public void setId( int id){
+        this.id = id;
+    }
     public int getId(){
         return id;
     }
