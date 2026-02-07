@@ -28,7 +28,7 @@ public class EmployeeController  {
   
             this.panel = panel;
 
-              
+              panel.removeAll();
          List<Employee> Employees;
             try {
                 Employees = dao.getAllEmployees();
