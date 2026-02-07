@@ -9,6 +9,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Connection;
+import java.util.ArrayList;
+import java.util.List;
 import model.Employee;
 
 /**
@@ -44,17 +46,32 @@ public class EmployeeDAO {
         }
 
     }
-    public void getAllEmployees() throws SQLException{
+    public List<Employee> getAllEmployees() throws SQLException{
+                List<Employee> Employees = new ArrayList<>();
+
         String sql = "SELECT * FROM employee";
         PreparedStatement ps = con.prepareStatement(sql);
         ResultSet rs = ps.executeQuery();
         int count =1;
         while(rs.next()) {
+             int id = rs.getInt("emp_id");
+                  String name = rs.getString("name");
+                    String job = rs.getString("job_title");
+                   String dep = rs.getString("department");
+                    double sal = rs.getDouble("salary");
+            Employee emp = new Employee(name,job,dep,sal);
+            emp.setId(id);
+            //passing emp object to Employee Array list
+            Employees.add(emp);
             System.out.println("Record Num: "+count++);
+            
             System.out.println("Employee Name"+rs.getString("name"));
             System.out.println("Employee Department"+rs.getString("department"));
             System.out.println("Employee Salary"+rs.getString("salary")+"\n");
+            
+           
         }
+        return Employees;
     }
     
     public ResultSet getAll() throws SQLException{
