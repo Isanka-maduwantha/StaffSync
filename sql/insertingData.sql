@@ -1,0 +1,35 @@
+
+/* Inserting data */
+INSERT INTO employee (emp_id, name, department, salary, job_title) VALUES
+(1, 'John Doe', 'IT', 75000.00, 'Software Engineer'),
+(2, 'Jane Smith', 'HR', 55000.00, 'HR Executive'),
+(3, 'Michael Brown', 'Finance', 68000.00, 'Accountant'),
+(4, 'Emily Davis', 'Marketing', 62000.00, 'Marketing Officer'),
+(5, 'Daniel Wilson', 'IT', 82000.00, 'Backend Developer'),
+(6, 'Sophia Taylor', 'Sales', 50000.00, 'Sales Associate'),
+(7, 'Chris Anderson', 'Operations', 60000.00, 'Operations Analyst'),
+(8, 'Olivia Martinez', 'IT', 90000.00, 'System Architect'),
+(9, 'Matthew Thomas', 'Finance', 72000.00, 'Financial Analyst'),
+(10, 'Ava Jackson', 'HR', 58000.00, 'Recruiter'),
+
+(11, 'David White', 'IT', 77000.00, 'Frontend Developer'),
+(12, 'Isabella Harris', 'Marketing', 64000.00, 'Content Strategist'),
+(13, 'James Martin', 'Sales', 52000.00, 'Sales Executive'),
+(14, 'Mia Thompson', 'Operations', 61000.00, 'Process Coordinator'),
+(15, 'Benjamin Garcia', 'Finance', 85000.00, 'Finance Manager'),
+(16, 'Charlotte Martinez', 'IT', 88000.00, 'DevOps Engineer'),
+(17, 'Lucas Robinson', 'HR', 56000.00, 'HR Assistant'),
+(18, 'Amelia Clark', 'Marketing', 67000.00, 'SEO Specialist'),
+(19, 'Henry Rodriguez', 'Sales', 54000.00, 'Account Manager'),
+(20, 'Evelyn Lewis', 'Operations', 63000.00, 'Operations Supervisor'),
+
+(21, 'Alexander Lee', 'IT', 95000.00, 'Technical Lead'),
+(22, 'Harper Walker', 'Finance', 70000.00, 'Junior Accountant'),
+(23, 'Sebastian Hall', 'Marketing', 66000.00, 'Brand Manager'),
+(24, 'Ella Allen', 'HR', 59000.00, 'HR Coordinator'),
+(25, 'Jack Young', 'Sales', 51000.00, 'Sales Representative'),
+(26, 'Scarlett King', 'IT', 80000.00, 'QA Engineer'),
+(27, 'William Scott', 'Operations', 62000.00, 'Logistics Officer'),
+(28, 'Grace Green', 'Finance', 74000.00, 'Budget Analyst'),
+(29, 'Samuel Adams', 'IT', 87000.00, 'Mobile App Developer'),
+(30, 'Lily Baker', 'Marketing', 65000.00, 'Digital Marketing Executive');

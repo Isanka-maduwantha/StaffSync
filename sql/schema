@@ -1,0 +1,101 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict Xj99Wr6MwrWOe82NxOGYKRizCCoTesUCkTd15mcqjyDqghDGL46AZsbAyh1LSKz
+
+-- Dumped from database version 16.11 (Ubuntu 16.11-0ubuntu0.24.04.1)
+-- Dumped by pg_dump version 16.11 (Ubuntu 16.11-0ubuntu0.24.04.1)
+
+-- Started on 2026-02-06 21:33:22 +0530
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 216 (class 1259 OID 24624)
+-- Name: employee; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.employee (
+    emp_id integer NOT NULL,
+    name character varying(100) NOT NULL,
+    department character varying(50),
+    salary numeric(10,2),
+    job_title character varying(30)
+);
+
+
+ALTER TABLE public.employee OWNER TO postgres;
+
+--
+-- TOC entry 215 (class 1259 OID 24623)
+-- Name: employee_emp_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.employee_emp_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.employee_emp_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3435 (class 0 OID 0)
+-- Dependencies: 215
+-- Name: employee_emp_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.employee_emp_id_seq OWNED BY public.employee.emp_id;
+
+
+--
+-- TOC entry 3283 (class 2604 OID 24627)
+-- Name: employee emp_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.employee ALTER COLUMN emp_id SET DEFAULT nextval('public.employee_emp_id_seq'::regclass);
+
+
+--
+-- TOC entry 3285 (class 2606 OID 24629)
+-- Name: employee employee_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.employee
+    ADD CONSTRAINT employee_pkey PRIMARY KEY (emp_id);
+
+
+--
+-- TOC entry 3434 (class 0 OID 0)
+-- Dependencies: 5
+-- Name: SCHEMA public; Type: ACL; Schema: -; Owner: pg_database_owner
+--
+
+GRANT USAGE ON SCHEMA public TO appuser;
+
+
+-- Completed on 2026-02-06 21:33:23 +0530
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict Xj99Wr6MwrWOe82NxOGYKRizCCoTesUCkTd15mcqjyDqghDGL46AZsbAyh1LSKz
+
