@@ -8,19 +8,23 @@ package model;
  *
  * @author orian
  */
-public class employee {
+public class Employee {
+    private int id;
     private String name;
     private String job;
     private String department;
     private double salary;
 
-    public employee(String name, String job, String department, double salary) {
+    public Employee(String name, String job, String department, double salary) {
         this.name = name;
         this.job = job;
         this.department = department;
         this.salary = salary;
     }
 
+    public int getId(){
+        return id;
+    }
     public String getName() {
         return name;
     }
