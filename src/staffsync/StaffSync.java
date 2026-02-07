@@ -25,7 +25,7 @@ final static JPanel panel =dashboard.getListPanel();
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        connectTODB();
+        
         //App Loads Into Dashboard
 
        dashboard.setVisible(true);
@@ -83,15 +83,7 @@ final static JPanel panel =dashboard.getListPanel();
          panel.add(new card(id,name,job,dep,sal));
 
     }
-    
-    public static void connectTODB(){
-        try{
-      connection.getConnection();}
-        catch (SQLException ex){
-        
-        }
- 
-    }
+
     public static  void getNewEmp(){
         AddEmployee Emp = new AddEmployee();
         Emp.setVisible(true);
