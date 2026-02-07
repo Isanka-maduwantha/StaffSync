@@ -9,12 +9,13 @@ import javax.swing.JLabel;
 import DBConnection.DBConnection;
 import java.sql.SQLException;
 import staffsync.StaffSync;
+import dao.EmployeeDAO;
 /**
  *
  * @author orian
  */
 public class card extends javax.swing.JPanel {
-    final static DBConnection  connection = new DBConnection();
+    final static EmployeeDAO  dao = new EmployeeDAO();
     final static StaffSync main = new StaffSync();
     /**
      * Creates new form card
@@ -143,11 +144,11 @@ public class card extends javax.swing.JPanel {
     private void btnEmpDelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpDelActionPerformed
         try {
             // TODO add your handling code here:
-            connection.deleteData(Integer.parseInt(lblId.getText()));
+            dao.deleteData(Integer.parseInt(lblId.getText()));
         } catch (SQLException ex) {
             System.getLogger(card.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
-       main.updateJPanel();
+       main.updatePanel();
     }//GEN-LAST:event_btnEmpDelActionPerformed
 
     private void btnEmpEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpEditActionPerformed

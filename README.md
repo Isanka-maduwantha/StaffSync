@@ -1,7 +1,3 @@
-Here’s a **clean, coursework-friendly GitHub README structure** you can directly use for your **Java Employee Management System** (or any of the given OOP projects).
-This fits academic evaluation + GitHub standards.
-
----
 
 # Employee Management System (Java OOP)
 
@@ -9,16 +5,6 @@ This fits academic evaluation + GitHub standards.
 
 A standalone Java application developed using **Object-Oriented Programming (OOP)** principles to manage employee records efficiently.
 The system supports core employee operations such as adding, updating, viewing, and deleting employee data through a user-friendly interface.
-
----
-
-## 🎯 Objectives
-
-* Apply OOP concepts such as **Encapsulation, Inheritance, Polymorphism**
-* Develop a standalone Java application
-* Implement CRUD operations
-* Connect Java application with a relational database
-* Demonstrate real-world problem solving using OOP
 
 ---
 
@@ -30,7 +16,6 @@ This system digitalizes employee management by storing, updating, and retrieving
 **Real-world objects identified:**
 
 * Employee
-* Department
 * Database
 * User Interface
 
@@ -43,7 +28,7 @@ This system digitalizes employee management by storing, updating, and retrieving
 * Update employee details
 * Delete employee records
 * Database persistence
-* Basic input validation & error handling
+* Basic input validation & error handling(Soon)
 
 ---
 
@@ -79,8 +64,14 @@ EmployeeManagementSystem/
 │   │   ├── card.java
 │   │   └── UpdateEmployee.java
 │   │
-│   ├── util/
-│   │   └── DBConnection.java
+│   ├── model/
+│   │   └── Employee.java
+|   |
+│   ├── controller/
+│   │   └── EmployeeController.java
+|   |
+│   ├── dao/
+│   │   └── EmployeeDAO.java
 │   │
 │   └── Main.java
 │
@@ -131,7 +122,9 @@ EmployeeManagementSystem/
 ## 📸 Screenshots
 
 (Add screenshots of your UI here)
-
+![1](screenshots/Screenshot%20from%202026-02-07%2016-32-07.png)
+![2](screenshots/Screenshot%20from%202026-02-07%2016-32-34.png)
+![3](screenshots/Screenshot%20from%202026-02-07%2016-32-49.png)
 ---
 
 ## 📄 Documentation

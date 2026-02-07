@@ -7,13 +7,15 @@ package ui;
 import DBConnection.DBConnection;
 import staffsync.StaffSync;
 import static ui.card.main;
+import dao.EmployeeDAO;
+import model.Employee;
 
 /**
  *
  * @author orian
  */
 public class UpdateEmployee extends javax.swing.JFrame {
-    final static DBConnection  connection = new DBConnection();
+    final static EmployeeDAO  dao = new EmployeeDAO();
         final static StaffSync main = new StaffSync();
     private int id;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(UpdateEmployee.class.getName());
@@ -175,8 +177,8 @@ public class UpdateEmployee extends javax.swing.JFrame {
 
     private void btnUpJobActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpJobActionPerformed
         // TODO add your handling code here:
-        connection.updateJob(id, tfEmpJob.getText());
-               main.updateJPanel();
+        dao.updateJob(id, tfEmpJob.getText());
+               main.updatePanel();
     }//GEN-LAST:event_btnUpJobActionPerformed
 
     private void tfEmpNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfEmpNameActionPerformed
@@ -186,33 +188,35 @@ public class UpdateEmployee extends javax.swing.JFrame {
 
     private void btnUpNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpNameActionPerformed
         // TODO add your handling code here:
-              connection.updateName(id, tfEmpName.getText());
-                     main.updateJPanel();
+              dao.updateName(id, tfEmpName.getText());
+                     main.updatePanel();
     }//GEN-LAST:event_btnUpNameActionPerformed
 
     private void btnUpDepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpDepActionPerformed
         // TODO add your handling code here:
-        connection.updateDepartment(id, tfEmpDep.getText());
-               main.updateJPanel();
+        dao.updateDepartment(id, tfEmpDep.getText());
+               main.updatePanel();
               
     }//GEN-LAST:event_btnUpDepActionPerformed
 
     private void btnUpSalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpSalActionPerformed
             // TODO add your handling code here:
-            connection.updateSalary(id, Double.parseDouble(tfEmpSal.getText()));
-                   main.updateJPanel();
+            dao.updateSalary(id, Double.parseDouble(tfEmpSal.getText()));
+                   main.updatePanel();
     }//GEN-LAST:event_btnUpSalActionPerformed
 
     private void btnUpAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpAllActionPerformed
         // TODO add your handling code here:
-        connection.updateAll(
-                id,
+        Employee emp = new Employee(
                 tfEmpName.getText(),
                 tfEmpDep.getText(), 
                 tfEmpJob.getText(), 
-                Double.parseDouble(tfEmpSal.getText())
+                Double.parseDouble(tfEmpSal.getText()));
+            emp.setId( id);
+        dao.updateAll(
+               emp
                 );
-               main.updateJPanel();
+               main.updatePanel();
     }//GEN-LAST:event_btnUpAllActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed

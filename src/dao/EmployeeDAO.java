@@ -24,8 +24,13 @@ public class EmployeeDAO {
     Connection con;
 ;
 
-    public EmployeeDAO() throws SQLException {
-        this.con = DBConnection.getConnection();
+    public EmployeeDAO()  {
+        try{
+        this.con = DBConnection.getConnection();}
+        catch(SQLException e)
+        {
+            System.out.println(e.getMessage());
+        }
     }
     
         

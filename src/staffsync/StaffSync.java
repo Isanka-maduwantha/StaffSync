@@ -11,6 +11,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JPanel;
 import ui.*;
+import controller.EmployeeController;
 /**
  *
  * @author orian
@@ -19,7 +20,7 @@ public class StaffSync {
 final static DBConnection  connection = new DBConnection();
 final static Dashboard dashboard = new Dashboard();
 final static JPanel panel =dashboard.getListPanel();
-
+ final static EmployeeController empController =new EmployeeController() ;
 
     /**
      * @param args the command line arguments
@@ -29,12 +30,11 @@ final static JPanel panel =dashboard.getListPanel();
         //App Loads Into Dashboard
        dashboard.setVisible(true);
 
-
-        
-          updateJPanel();
+      updatePanel() ;
+          
          dashboard.getBtnAddEmp().addActionListener(e->{
              System.out.print("Add Employee Button Clicked");
-               getNewEmp();
+               empController.getNewEmp();
                 
          });
          
@@ -43,29 +43,9 @@ final static JPanel panel =dashboard.getListPanel();
     }
     // update Panel in Dashboard by inserting dynamic values
     
-
-    public static  void getNewEmp(){
-        AddEmployee Emp = new AddEmployee();
-        Emp.setVisible(true);
-        Emp.getBtnSubEmp().addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String name =Emp.getTfEmpName().getText();
-                String job =Emp.getTfEmpJob().getText();
-                String department =Emp.getTfEmpDep().getText();
-                double salary = Double.parseDouble(Emp.getTfEmpSal().getText());
-                Emp.dispose();
-                
-                
-                try{
-                    
-                    connection.insertData(name,job, department, salary);
-                    updateJPanel();
-                    
-                }catch(SQLException err){
-                    System.err.println("Error:"+err.getMessage());
-                }}
-        });
-    }
+public static void updatePanel() {
+  empController.updateJPanel(panel);
+}
+  
     
 }
