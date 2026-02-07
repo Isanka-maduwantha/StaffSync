@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Connection;
+import model.Employee;
 
 /**
  *
@@ -64,7 +65,7 @@ public class EmployeeDAO {
         return rs;
     }
     // Inserting Data
-    public void insertEmployee(String name,String job,String dep,double sal) throws SQLException{
+    public void insertEmployee(Employee emp) throws SQLException{
         
           String sql =
     "INSERT INTO employee(name, department,salary,job_title) VALUES (?,?, ?, ?)";
@@ -72,10 +73,10 @@ public class EmployeeDAO {
         
 
         try {
-            ps.setString(1, name);
-            ps.setString(2, dep);
-            ps.setDouble(3, sal);
-            ps.setString(4,job);
+            ps.setString(1, emp.getName());
+            ps.setString(2, emp.getDepartment());
+            ps.setDouble(3, emp.getSalary());
+            ps.setString(4,emp.getJob());
         } catch (SQLException ex) {
             System.getLogger(DBConnection.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
@@ -102,16 +103,16 @@ public class EmployeeDAO {
     
     //Update data
   
-    public void updateAll(int id,String name,String dep,String job,double sal){
+    public void updateAll(Employee emp){
         String sql = "UPDATE employee SET name = ?, department = ?, salary = ?, job_title = ? WHERE emp_id = ?";
         
         try {
             PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, name);
-              ps.setString(2, dep);
-                ps.setDouble(3, sal);
-                  ps.setString(4, job);
-                    ps.setInt(5, id);
+            ps.setString(1, emp.getName());
+              ps.setString(2, emp.getDepartment());
+                ps.setDouble(3, emp.getSalary());
+                  ps.setString(4, emp.getJob());
+                    ps.setInt(5, emp.getId());
                 int rows = ps.executeUpdate();
                 displayCrud( "row Updated",rows);
         } catch (SQLException ex) {
