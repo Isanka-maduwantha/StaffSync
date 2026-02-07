@@ -27,14 +27,8 @@ final static JPanel panel =dashboard.getListPanel();
     public static void main(String[] args) {
         
         //App Loads Into Dashboard
-
        dashboard.setVisible(true);
-    try {
-        connection.deleteData(2);
-        // TODO code application logic here
-    } catch (SQLException ex) {
-        System.getLogger(StaffSync.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-    }
+
 
         
           updateJPanel();
@@ -48,41 +42,7 @@ final static JPanel panel =dashboard.getListPanel();
   
     }
     // update Panel in Dashboard by inserting dynamic values
-    public  static void updateJPanel() {
-        
-        panel.removeAll();
-          try {
-              //get result from database and use a loop to insert all the values in each row to panel
-             ResultSet rs = connection.getAll();
-              while(rs.next()){
-                  int id = rs.getInt("emp_id");
-                  String name = rs.getString("name");
-                    String job = rs.getString("job_title");
-                   String dep = rs.getString("department");
-                    double sal = rs.getDouble("salary");
-                  
-                    // add card to panel
-                 addPanelItem(id,name,job,dep,sal);
-//             System.out.println("Id"+rs.getString("emp_id"));    
-//            System.out.println("Name"+rs.getString("name"));
-//            System.out.println("Department"+rs.getString("department"));
-//            System.out.println("Salary"+"\n");
-
-              };
-              
-     
-
-
-        } catch (SQLException ex) {
-            System.getLogger(StaffSync.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }   
-                 panel.revalidate();
-                panel.repaint();
-    }
-    public static  void addPanelItem(int id,String name,String job,String dep,double sal) {
-         panel.add(new card(id,name,job,dep,sal));
-
-    }
+    
 
     public static  void getNewEmp(){
         AddEmployee Emp = new AddEmployee();
