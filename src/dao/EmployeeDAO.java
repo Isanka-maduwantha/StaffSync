@@ -18,13 +18,12 @@ import model.Employee;
 //So this  Handles All  Operations between Database and App
 public class EmployeeDAO {
     
-    DBConnection connection = new DBConnection();
     
     Connection con;
 ;
 
-    public EmployeeDAO() {
-        this.con = connection.getConnection();
+    public EmployeeDAO() throws SQLException {
+        this.con = DBConnection.getConnection();
     }
     
         
@@ -45,7 +44,7 @@ public class EmployeeDAO {
         }
 
     }
-    public void selectAll() throws SQLException{
+    public void getAllEmployees() throws SQLException{
         String sql = "SELECT * FROM employee";
         PreparedStatement ps = con.prepareStatement(sql);
         ResultSet rs = ps.executeQuery();
